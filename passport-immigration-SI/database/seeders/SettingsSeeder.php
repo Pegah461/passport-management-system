@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Setting;
+use App\Models\Settings;
 
 class SettingsSeeder extends Seeder
 {
@@ -13,9 +12,10 @@ class SettingsSeeder extends Seeder
      */
     public function run(): void
     {
-        Setting::create([
-            'key' => 'applications_open',
-            'value' => '1'
-        ]);
+        $settings = [
+            ['key' => 'applications_open', 'value' => '1'],
+        ];
+
+        Settings::insert($settings);
     }
 }

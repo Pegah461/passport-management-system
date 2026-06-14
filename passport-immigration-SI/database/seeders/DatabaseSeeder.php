@@ -2,23 +2,32 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        $this->call([
-            SettingsSeeder::class,
+        // Create the default admin user (user_id = 1, referenced in RoleSeeder)
+        DB::table('users')->insert([
+            'name'               => 'Admin',
+            'email'              => 'admin@passport.gov.fj',
+            'email_verified_at'  => now(),
+            'password'           => Hash::make('admin1234'),
+            'remember_token'     => Str::random(10),
+            'created_at'         => now(),
+            'updated_at'         => now(),
         ]);
+
+        // Run seeders in dependency order — same pattern as enrollment project
+        $this->call(RoleSeeder::class);
+        $this->call(SettingsSeeder::class);
+        $this->call(ApplicantSeeder::class);
     }
 }
